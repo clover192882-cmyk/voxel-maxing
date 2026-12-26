@@ -7,6 +7,7 @@ import { basis } from './camera.js';
 import { createAtmosphere } from './atmosphere.js';
 import { createWind } from './wind.js';
 import { voxels, width, height } from './scene.js';
+import { encodeOccupancy } from './occupancy.js';
 import { clamp, sunDirection } from './utils.js';
 import { makeTextures, size, layers as textureLayers } from './textures.js';
 
@@ -68,9 +69,11 @@ export function createRenderer(canvas) {
   gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   gl.texStorage3D(gl.TEXTURE_3D, 1, gl.R8UI, width, width, height);
+  const encoded = new Uint8Array(voxels.length);
   function upload() {
+    encodeOccupancy(voxels, width, height, encoded);
     gl.activeTexture(gl.TEXTURE0);
-    gl.texSubImage3D(gl.TEXTURE_3D, 0, 0, 0, 0, width, width, height, gl.RED_INTEGER, gl.UNSIGNED_BYTE, voxels);
+    gl.texSubImage3D(gl.TEXTURE_3D, 0, 0, 0, 0, width, width, height, gl.RED_INTEGER, gl.UNSIGNED_BYTE, encoded);
   }
   upload();
 

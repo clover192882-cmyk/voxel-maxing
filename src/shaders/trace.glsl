@@ -13,9 +13,13 @@ vec2 face(vec3 p, vec3 n) {
     return abs(n.y) > .5 ? p.xz : abs(n.x) > .5 ? p.zy : p.xy;
 }
 
-uint block(ivec3 p) {
+uint voxelData(ivec3 p) {
     if (any(lessThan(p, ivec3(0))) || any(greaterThanEqual(p, textureSize(world, 0).xzy))) return 0u;
     return texelFetch(world, p.xzy, 0).r;
+}
+
+uint block(ivec3 p) {
+    return voxelData(p) & 7u;
 }
 
 // Advance to the next voxel boundary. Parallel axes never win the comparison.
@@ -30,7 +34,23 @@ Hit traverse(vec3 origin, vec3 ray, float limit, bool lighting, out float transm
     vec3 n = vec3(0, 1, 0);
     for (int i = 0; i < 420; i++) {
         if (t > limit) break;
-        uint m = block(cell);
+        uint packedCell = voxelData(cell);
+        uint m = packedCell & 7u;
+        int mask = int(packedCell >> 3u);
+        if (mask > 0) {
+            // Jump over interior crossings only. Leave tied edge/corner
+            // crossings to the ordinary DDA so face normals stay consistent.
+            ivec3 local = cell & ivec3(mask);
+            // Flip the local coordinate on positive axes to count cells ahead.
+            ivec3 remaining = local ^ (max(stride,ivec3(0))*mask);
+            vec3 exitTimes = next + vec3(remaining)*delta;
+            float leave = min(exitTimes.x,min(exitTimes.y,exitTimes.z));
+            if (leave > limit) break;
+            vec3 crossings = ceil((leave-next)/delta - .00001);
+            ivec3 skip = clamp(ivec3(crossings),ivec3(0),remaining);
+            cell += stride*skip;
+            next += vec3(skip)*delta;
+        }
         // Integrate leaf coverage for light rays so tiny holes don't cast flickering dots.
         if (lighting && m == 5u && alphaCutout > .5) {
             transmission *= 1.0 - leafOpacity;

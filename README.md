@@ -20,6 +20,7 @@ Graphics opens on Low with adaptive resolution. Quality presets adjust render sc
 
 - `src/main.js` starts the game and runs the frame loop.
 - `src/scripts/` holds world generation, camera physics, input, rendering, menu, configuration and state.
+- `src/scripts/occupancy.js` rebuilds the empty-space hierarchy on world upload and after edits. The GPU texture packs material IDs 0–7 into three bits and uses the remaining five bits for empty cube sizes. Update this encoding and `trace.glsl` together if adding more materials.
 - `src/shaders/` contains the fullscreen vertex shader, scene, bloom and color passes. The scene includes voxel traversal, atmosphere, materials and water from separate GLSL files.
 - `src/styles/` separates the in-game display and settings panel.
 - `standalone.js` embeds the built scripts and styles in the production HTML.
