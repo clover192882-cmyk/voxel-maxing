@@ -1,0 +1,16 @@
+{
+  "name": "voxel-atmosphere",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node standalone.js",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "vite-plugin-glsl": "1.6.4"
+  }
+}
+

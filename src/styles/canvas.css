@@ -1,0 +1,75 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  font: 15px/1.4 "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+  color: #f4fafb;
+  background: #101c24;
+  --mint: #8be6cf;
+  --muted: #b4c4cc;
+  --line: #deffff22;
+  --edge: max(18px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --bottom: max(18px, env(safe-area-inset-bottom));
+}
+body { margin: 0; overflow: hidden; user-select: none }
+canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; outline: none }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+button, select {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font: inherit; font-weight: 550; background: transparent; color: inherit;
+  border: 1px solid transparent; border-radius: 12px; padding: 9px 14px;
+  min-height: 42px; cursor: pointer; touch-action: manipulation;
+  transition: background .14s, color .14s, border-color .14s;
+}
+button:hover, select:hover { background: #ffffff12 }
+button:active { background: #ffffff20 }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px }
+#hud {
+  display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+  position: fixed; top: max(18px, env(safe-area-inset-top)); inset-inline: var(--edge);
+}
+#hud button { pointer-events: auto }
+.pill, #touch button {
+  display: flex; align-items: center; gap: 10px; color: white;
+  background: #0c1d2bd1; backdrop-filter: blur(16px);
+  border: 1px solid #ffffff36; box-shadow: 0 3px 16px #081a242b;
+  font-size: 14px; font-weight: 550; font-variant-numeric: tabular-nums;
+  border-radius: 24px; padding: 10px 15px; min-height: 44px;
+}
+button.pill:hover, #touch button:active { background: #19343ff5; border-color: var(--mint) }
+#time svg { color: #ffce8c }
+#pause svg { color: var(--mint) }
+kbd {
+  border: 1px solid #ffffff40; color: #e4eff4; padding: 1px 6px;
+  font-family: inherit; font-size: 12px; font-weight: 500; border-radius: 6px;
+}
+#block { position: fixed; bottom: var(--bottom); left: 50%; transform: translateX(-50%) }
+.swatch {
+  display: inline-block; width: 19px; height: 21px; background-color: var(--color);
+  clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background-image: conic-gradient(from 60deg, #0004 0 120deg, #0001 120deg 240deg, #fff4 240deg);
+}
+#cross {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+  width: 7px; height: 7px; border-radius: 50%; background: white;
+  box-shadow: 0 0 0 1.5px #10212ca6, 0 1px 6px #0007;
+}
+#stats { position: fixed; top: calc(max(18px, env(safe-area-inset-top)) + 52px); left: var(--edge); font-size: 12px; min-height: 0; pointer-events: none }
+#touch, .mobile kbd, .paused #cross, .paused #block, .paused #hud, .mobile #desktopHelp, body:not(.mobile) #mobileHelp { display: none }
+.mobile:not(.paused) #touch { display: block }
+#touch button { touch-action: none; min-width: 46px; height: 46px; padding: 5px; font-size: 13px; background-color: #10232bb8 }
+#touch [data-key]:not([data-key="shift"]) { font-size: 23px }
+.pad, .actions { display: grid; gap: 6px; position: fixed; bottom: calc(var(--bottom) + 58px) }
+.pad { left: var(--edge); grid-template-columns: repeat(3, 46px) }
+.pad button:first-child, .pad button:last-child { grid-column: 2 }
+.pad button:nth-child(2) { grid-column: 1 }
+.actions { right: var(--edge); grid-template-columns: repeat(2, 54px) }
+#build { grid-column: span 2 }
+#error { position: fixed; inset: 10%; background: #15232b; padding: 18px; border-radius: 18px; overflow: auto; white-space: pre-wrap; user-select: text }
+@media (max-height: 500px) {
+  .pad, .actions { bottom: var(--bottom) }
+}
+@media (max-width: 360px) {
+  :root { --edge: 6px }
+  .pad, .actions { gap: 3px }
+}
