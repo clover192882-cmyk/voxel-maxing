@@ -1,0 +1,2 @@
+# Voxel Atmosphere 14
+Open index.html in a WebGL2 browser. Pause → Graphics settings for grouped controls. Low is the startup preset; presets change performance settings only. Reset restores all defaults. Cloud altitudes are representative, not live weather; cloud tops are clamped above bases. No hotbar; choose building material in Controls. GPU voxel ray traversal, approximate GI and ray-traced water reflections. Browser/GPU testing not performed.
